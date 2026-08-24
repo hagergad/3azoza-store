@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  /* Primary Pink */
+  --color-primary: #F7A8C8;
+  --color-primary-hover: #EE8FBC;
+
+  /* Accent Yellow */
+  --color-secondary: #F4D35E;
+  --color-secondary-hover: #E9C84A;
+
+  /* Background */
+  --color-background: #FFF8FA;
+
+  /* Navbar & Footer */
+  --color-surface: #FDEEF2;
+
+  /* Text */
+  --color-text: #4B5563;
+  --color-text-muted: #6B7280;
+
+  /* Border */
+  --color-border: #F5DCE7;
+
+  /* Status */
+  --color-success: #22C55E;
+  --color-danger: #EF4444;
+
+  /* Typography */
+  --font-sans: "Noto Naskh Arabic", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: "Noto Naskh Arabic", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+body {
+  font-family: "Noto Naskh Arabic", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* ============ DARK MODE ============
+   Overrides the same CSS variables used by every existing background,
+   text, and border utility class, so the whole app re-themes
+   automatically when `.dark` is toggled on <html> — no component
+   classNames change. */
+.dark {
+  --color-background: #1E1618;
+  --color-surface: #271D20;
+  --color-text: #F3E9EC;
+  --color-text-muted: #B9A6AC;
+  --color-border: #3A2C30;
+}
+
+/* Smooth crossfade between Light and Dark Mode. Elements that already
+   declare their own `transition-*` utility keep that (more specific)
+   behavior; this is only a fallback for elements that don't. */
+* {
+  transition: background-color 300ms ease, border-color 300ms ease,
+    color 300ms ease;
+}
